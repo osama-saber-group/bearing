@@ -29,6 +29,19 @@ brandList?.addEventListener("click", () => {
   brandList.setAttribute("aria-label", isPaused ? "الماركات المتوفرة - الحركة متوقفة مؤقتًا" : "الماركات المتوفرة");
 });
 
+const sectorList = document.querySelector(".sector-list");
+const sectorScrollButton = document.querySelector(".sector-scroll-button");
+sectorScrollButton?.addEventListener("click", () => {
+  const lastSector = sectorList?.querySelector(".sector-card:last-child");
+  if (!sectorList || !lastSector) return;
+
+  lastSector.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    block: "nearest",
+    inline: "end"
+  });
+});
+
 const createBackgroundRemover = (width, height, isBackgroundPixel) => {
   const pixelCount = width * height;
   const backgroundPixels = new Uint8Array(pixelCount);
